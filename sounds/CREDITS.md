@@ -5,7 +5,7 @@ They were converted to mono 64 kbps MP3 and trimmed. The plugin's code license (
 
 | Theme | Action | Sound | Author | Downloaded |
 | --- | --- | --- | --- | --- |
-| standard | startup | [Startup sound variation (6)](https://pixabay.com/sound-effects/startup-sound-variation-6-316850/) | Pixabay | 2026-12-12 |
+| standard | startup | [Startup sound variation (6)](https://pixabay.com/sound-effects/startup-sound-variation-6-316850/) | 47313572 | 2026-12-12 |
 | standard | create | [New Notification 07](https://pixabay.com/sound-effects/new-notification-07-210334/) | Universfield | 2026-12-12 |
 | standard | delete | [New Notification 040](https://pixabay.com/sound-effects/new-notification-040-493469/) | Universfield | 2026-12-12 |
 | standard | move | [Swoosh 012](https://pixabay.com/sound-effects/swoosh-012-352858/) | Universfield | 2026-12-12 |
