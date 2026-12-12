@@ -2,7 +2,8 @@
 
 # UI Sounds
 
-像 Mac 和 Windows 的系统提示音一样，为 Obsidian 的主要操作加上音效。
+就像 Mac 和 Windows 在系统事件发生时播放提示音一样，为 Obsidian 的主要操作加上音效。
+插件使用自带的音效，不会使用电脑的系统声音。
 
 | 操作 | 默认 | 何时播放 |
 | --- | --- | --- |
@@ -27,7 +28,9 @@
 
 - 全部静音、总音量和主题。
 - 各操作的开关、声音、试听、音量，以及“使用主题的声音”按钮。切换主题后，为单个操作选择的声音会保留。
-- 导入自己的音频。会转换为 MP3、截短到 3 秒，并保存到仓库内的文件夹（默认 `UI Sounds`），因此可同步到其他设备。
+- 导入自己的音频（MP3、WAV、M4A/AAC、FLAC、WebM）。会转换为 MP3、截短到 3 秒，并保存到仓库内的文件夹（默认 `UI Sounds`），因此可同步到其他设备。
+  无法导入 AIFF 和 CAF 文件，`/System/Library/Sounds` 中的 macOS 系统声音也属于这类格式。请先转换为 WAV，例如：
+  `afconvert -f WAVE -d LEI16 /System/Library/Sounds/Glass.aiff Glass.wav`
   导入声音的使用权利需由你自行确认。
 
 ## 主题

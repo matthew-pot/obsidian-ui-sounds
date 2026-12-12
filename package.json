@@ -1,6 +1,6 @@
 {
   "name": "obsidian-ui-sounds",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sound effects for Obsidian's main actions, like system sounds on Mac and Windows.",
   "main": "main.js",
   "private": true,

@@ -1,6 +1,18 @@
 // 設定画面（仕様書「設定画面」）。全体の設定とテーマを上に、操作ごとの行を下に並べる。
+//
+// Obsidian 1.13 以降は getSettingDefinitions() の定義から画面を作り、設定の検索にも載る。
+// それより前の版（minAppVersion は 1.8.7）では display() で同じ行を作る。
+// どちらの経路でも、行の中身は下の fill* 関数ひとつで作る。
 
-import { Notice, PluginSettingTab, Setting, type DropdownComponent, type ExtraButtonComponent } from "obsidian";
+import {
+  Notice,
+  PluginSettingTab,
+  requireApiVersion,
+  Setting,
+  type DropdownComponent,
+  type ExtraButtonComponent,
+  type SettingDefinitionItem,
+} from "obsidian";
 import { ACTIONS, type Action } from "./actions";
 import { convertToMp3, MAX_SECONDS } from "./convert";
 import type UISoundsPlugin from "./main";
@@ -8,83 +20,129 @@ import { fillSoundOptions } from "./sound-options";
 import { THEMES } from "./themes";
 import { ACCEPT, saveUserSound } from "./user-sounds";
 
+/** 1行分の中身を作る関数。行の名前と説明は呼び出し側で付ける。 */
+type Fill = (setting: Setting) => void;
+
+interface Row {
+  name: string;
+  desc?: string;
+  fill: Fill;
+}
+
 export class UISoundsSettingTab extends PluginSettingTab {
   constructor(private readonly plugin: UISoundsPlugin) {
     super(plugin.app, plugin);
   }
 
-  display(): void {
-    const { containerEl, plugin } = this;
-    const { t, settings } = plugin;
-    containerEl.empty();
-
-    new Setting(containerEl)
-      .setName(t("settings.mute"))
-      .setDesc(t("settings.mute.desc"))
-      .addToggle((tg) =>
-        tg.setValue(settings.muted).onChange(async (v) => {
-          settings.muted = v;
-          await plugin.saveSettings();
-        }),
-      );
-
-    new Setting(containerEl).setName(t("settings.volume")).addSlider((s) =>
-      s
-        .setLimits(0, 100, 5)
-        .setValue(settings.volume)
-        .onChange(async (v) => {
-          settings.volume = v;
-          await plugin.saveSettings();
-        }),
-    );
-
-    new Setting(containerEl)
-      .setName(t("settings.theme"))
-      .setDesc(t("settings.theme.desc"))
-      .addDropdown((d) => {
-        for (const theme of THEMES) d.addOption(theme.id, theme.name);
-        d.setValue(settings.theme).onChange(async (v) => {
-          settings.theme = v;
-          await plugin.saveSettings();
-          this.display();
-        });
-      });
-
-    new Setting(containerEl).setName(t("settings.actions")).setHeading();
-    for (const action of ACTIONS) this.actionRow(containerEl, action);
-
-    new Setting(containerEl).setName(t("settings.yours")).setHeading();
-
-    new Setting(containerEl)
-      .setName(t("settings.folder"))
-      .setDesc(t("settings.folder.desc"))
-      .addText((tx) =>
-        tx
-          .setPlaceholder("UI Sounds")
-          .setValue(settings.userFolder)
-          .onChange(async (v) => {
-            settings.userFolder = v.trim() || "UI Sounds";
-            await plugin.saveSettings();
-          }),
-      );
-
-    const importSetting = new Setting(containerEl)
-      .setName(t("settings.import"))
-      .setDesc(t("settings.import.desc", { seconds: MAX_SECONDS }))
-      .addButton((b) => b.setButtonText(t("settings.import.button")).onClick(() => this.chooseFile()));
-    importSetting.descEl.createDiv({ text: t("settings.rights"), cls: "ui-sounds-rights" });
+  /** 1.13 以降：宣言的な定義。設定の検索はここの名前と説明を使う。 */
+  getSettingDefinitions(): SettingDefinitionItem[] {
+    const { t } = this.plugin;
+    const render = (row: Row) => ({
+      name: row.name,
+      desc: row.desc,
+      render: (setting: Setting) => this.renderRow(setting, row),
+    });
+    return [
+      ...this.generalRows().map(render),
+      { type: "group", id: "actions", heading: t("settings.actions"), items: this.actionRows().map(render) },
+      { type: "group", id: "yours", heading: t("settings.yours"), items: this.yourRows().map(render) },
+    ];
   }
 
-  private actionRow(containerEl: HTMLElement, action: Action): void {
+  /** 1.13 より前の版のための描画。1.13 以降は定義があるので呼ばれない。 */
+  display(): void {
+    this.renderLegacy();
+  }
+
+  private renderLegacy(): void {
+    const { containerEl } = this;
+    const { t } = this.plugin;
+    containerEl.empty();
+    for (const row of this.generalRows()) this.renderRow(new Setting(containerEl), row);
+    new Setting(containerEl).setName(t("settings.actions")).setHeading();
+    for (const row of this.actionRows()) this.renderRow(new Setting(containerEl), row);
+    new Setting(containerEl).setName(t("settings.yours")).setHeading();
+    for (const row of this.yourRows()) this.renderRow(new Setting(containerEl), row);
+  }
+
+  /** テーマの変更や音の取り込みで選択肢が変わったときに描き直す。 */
+  private rerender(): void {
+    if (requireApiVersion("1.13.0")) this.update();
+    else this.renderLegacy();
+  }
+
+  private renderRow(setting: Setting, row: Row): void {
+    setting.setName(row.name);
+    if (row.desc !== undefined) setting.setDesc(row.desc);
+    row.fill(setting);
+  }
+
+  // --- 行の中身 ---
+
+  private generalRows(): Row[] {
+    const { plugin } = this;
+    const { t, settings } = plugin;
+    return [
+      {
+        name: t("settings.mute"),
+        desc: t("settings.mute.desc"),
+        fill: (s) => {
+          s.addToggle((tg) =>
+            tg.setValue(settings.muted).onChange(async (v) => {
+              settings.muted = v;
+              await plugin.saveSettings();
+            }),
+          );
+        },
+      },
+      {
+        name: t("settings.volume"),
+        fill: (s) => {
+          s.addSlider((sl) =>
+            sl
+              .setLimits(0, 100, 5)
+              .setValue(settings.volume)
+              .onChange(async (v) => {
+                settings.volume = v;
+                await plugin.saveSettings();
+              }),
+          );
+        },
+      },
+      {
+        name: t("settings.theme"),
+        desc: t("settings.theme.desc"),
+        fill: (s) => {
+          s.addDropdown((d) => {
+            for (const theme of THEMES) d.addOption(theme.id, theme.name);
+            d.setValue(settings.theme).onChange(async (v) => {
+              settings.theme = v;
+              await plugin.saveSettings();
+              this.rerender();
+            });
+          });
+        },
+      },
+    ];
+  }
+
+  private actionRows(): Row[] {
+    const { t } = this.plugin;
+    return ACTIONS.map((action) => ({
+      name: t(`action.${action}`),
+      desc: t(`action.${action}.desc`),
+      fill: (s: Setting) => this.fillAction(s, action),
+    }));
+  }
+
+  private fillAction(setting: Setting, action: Action): void {
     const { plugin } = this;
     const { t, settings } = plugin;
     const conf = settings.actions[action];
     let dropdown: DropdownComponent | null = null;
     let reset: ExtraButtonComponent | null = null;
 
-    new Setting(containerEl)
-      .setName(t(`action.${action}`))
-      .setDesc(t(`action.${action}.desc`))
+    setting
       .setClass("ui-sounds-action")
       .addToggle((tg) =>
         tg
@@ -137,6 +195,38 @@ export class UISoundsSettingTab extends PluginSettingTab {
       });
   }
 
+  private yourRows(): Row[] {
+    const { plugin } = this;
+    const { t, settings } = plugin;
+    return [
+      {
+        name: t("settings.folder"),
+        desc: t("settings.folder.desc"),
+        fill: (s) => {
+          s.addText((tx) =>
+            tx
+              .setPlaceholder("UI Sounds")
+              .setValue(settings.userFolder)
+              .onChange(async (v) => {
+                settings.userFolder = v.trim() || "UI Sounds";
+                await plugin.saveSettings();
+              }),
+          );
+        },
+      },
+      {
+        name: t("settings.import"),
+        desc: t("settings.import.desc", { seconds: MAX_SECONDS }),
+        fill: (s) => {
+          s.addButton((b) => b.setButtonText(t("settings.import.button")).onClick(() => this.chooseFile()));
+          s.descEl.createDiv({ text: t("settings.rights"), cls: "ui-sounds-rights" });
+        },
+      },
+    ];
+  }
+
+  // --- 音声の取り込み ---
+
   private chooseFile(): void {
     const input = this.containerEl.createEl("input", { type: "file", attr: { accept: ACCEPT } });
     input.addClass("ui-sounds-hidden");
@@ -159,7 +249,7 @@ export class UISoundsSettingTab extends PluginSettingTab {
           ? t("notice.truncated", { name: saved.basename, seconds: MAX_SECONDS })
           : t("notice.imported", { name: saved.basename }),
       );
-      this.display();
+      this.rerender();
     } catch (e) {
       console.error("UI Sounds: import failed", e);
       new Notice(t("notice.importFailed", { name: file.name }));

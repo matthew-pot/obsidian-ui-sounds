@@ -1,9 +1,9 @@
 {
   "id": "ui-sounds",
   "name": "UI Sounds",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "minAppVersion": "1.8.7",
-  "description": "Play sound effects for creating, deleting, moving, completing, copying and more, like system sounds. Choose a theme or bring your own sounds.",
+  "description": "Play sound effects when you create, delete, move, complete or copy, and more. Comes with its own sounds. Pick a theme or import your own.",
   "author": "Matthew",
   "isDesktopOnly": false
 }

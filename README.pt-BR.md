@@ -2,7 +2,8 @@
 
 # UI Sounds
 
-Efeitos sonoros para as principais ações do Obsidian, como os sons do sistema no Mac e no Windows.
+Efeitos sonoros para as principais ações do Obsidian, assim como o Mac e o Windows tocam um som nos eventos do sistema.
+O plugin traz seus próprios sons. Ele não usa os sons do sistema do seu computador.
 
 | Ação | Ativada por padrão | Quando toca |
 | --- | --- | --- |
@@ -28,7 +29,9 @@ No celular, que não tem barra de status, use o comando **Abrir o painel de sons
 - Silenciar tudo, volume geral e tema.
 - Para cada ação: ligar ou desligar, som, ouvir, volume e um botão para voltar ao som do tema.
   Os sons que você escolher para uma ação continuam ao trocar de tema.
-- Importe seus próprios áudios. Eles são convertidos para MP3, cortados em 3 segundos e salvos em uma pasta do cofre (`UI Sounds` por padrão), assim sincronizam com seus outros dispositivos.
+- Importe seus próprios áudios: MP3, WAV, M4A/AAC, FLAC ou WebM. Eles são convertidos para MP3, cortados em 3 segundos e salvos em uma pasta do cofre (`UI Sounds` por padrão), assim sincronizam com seus outros dispositivos.
+  Arquivos AIFF e CAF não podem ser importados, incluindo os sons do sistema do macOS em `/System/Library/Sounds`. Converta-os primeiro para WAV, por exemplo:
+  `afconvert -f WAVE -d LEI16 /System/Library/Sounds/Glass.aiff Glass.wav`
   Você é responsável por ter os direitos dos sons que importar.
 
 ## Temas

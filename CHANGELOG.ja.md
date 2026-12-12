@@ -1,5 +1,11 @@
 # 変更履歴
 
+## 0.1.1
+
+- プラグインの設定が、Obsidian の設定の検索に出るようになった（Obsidian 1.13 以降）。
+- README とプラグインの説明から、パソコンのシステム音を使うかのような記述をなくした。README に取り込める音声の形式（MP3、WAV、M4A/AAC、FLAC、WebM）を明記した。AIFF と CAF（macOS のシステム音を含む）は、先に WAV への変換が必要。
+- ライセンスファイルを標準の MIT の本文にし、GitHub が認識できるようにした。同梱の効果音は引き続き Pixabay Content License による（sounds/CREDITS.md を参照）。
+
 ## 0.1.0
 
 最初の公開版。

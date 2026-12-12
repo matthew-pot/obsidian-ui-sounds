@@ -2,7 +2,8 @@
 
 # UI Sounds
 
-Sound effects for Obsidian's main actions, like system sounds on Mac and Windows.
+Sound effects for Obsidian's main actions, the way Mac and Windows play a sound for system events.
+The plugin comes with its own sounds. It does not use your computer's system sounds.
 
 | Action | On by default | When it plays |
 | --- | --- | --- |
@@ -28,7 +29,9 @@ On mobile, which has no status bar, use the command **Open sound panel**. There 
 - Mute all, overall volume and theme.
 - For each action: on or off, sound, preview, volume, and a button to go back to the theme's sound.
   Sounds you choose for an action stay when you change the theme.
-- Import your own audio. It is converted to MP3, cut to 3 seconds and saved in a vault folder (`UI Sounds` by default), so it syncs to your other devices.
+- Import your own audio: MP3, WAV, M4A/AAC, FLAC or WebM. It is converted to MP3, cut to 3 seconds and saved in a vault folder (`UI Sounds` by default), so it syncs to your other devices.
+  AIFF and CAF files can't be imported, including the macOS system sounds in `/System/Library/Sounds`. Convert them to WAV first, for example:
+  `afconvert -f WAVE -d LEI16 /System/Library/Sounds/Glass.aiff Glass.wav`
   You are responsible for having the rights to sounds you import.
 
 ## Themes
