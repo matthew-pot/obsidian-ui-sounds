@@ -29,23 +29,44 @@
   display: none;
 }
 
-/* 右下の音符アイコン。消音中は薄くして斜線を引く */
+/* 右下の音符アイコン。灰色のアイコンが並ぶステータスバーで見つけやすいよう、
+   音が鳴る状態ではテーマのアクセント色にする。大きさは他のアイコン（同期など）と同じ 16px。
+   消音中は他と同じ灰色に戻し、斜線を引く（薄くはしない。暗くなりすぎて見えなくなるため） */
+/* アクセント色は利用者が自由に変えられる（明るいテーマで黄色、暗いテーマで紺など）。
+   色相と彩度はアクセントのまま、明るさだけに上限・下限を付けて、どの色でも背景との差を保つ。
+     明るいテーマ：明るさを 0.5 以下に（背景との比 4.5 以上）
+     暗いテーマ　：明るさを 0.75 以上に（背景との比 6 以上）
+   相対色の書き方に対応していない古い環境では、1行目のアクセント色そのままになる */
 .ui-sounds-status {
   position: relative;
+  color: var(--text-accent);
+}
+.theme-light .ui-sounds-status {
+  color: oklch(from var(--text-accent) min(l, 0.5) c h);
+}
+.theme-light .ui-sounds-status:hover {
+  color: oklch(from var(--text-accent) min(l, 0.4) c h);
+}
+.theme-dark .ui-sounds-status {
+  color: oklch(from var(--text-accent) max(l, 0.75) c h);
+}
+.theme-dark .ui-sounds-status:hover {
+  color: oklch(from var(--text-accent) max(l, 0.85) c h);
 }
 .ui-sounds-status svg {
-  width: var(--icon-xs);
-  height: var(--icon-xs);
+  width: var(--icon-s);
+  height: var(--icon-s);
 }
-.ui-sounds-status.is-muted {
-  opacity: 0.5;
+.ui-sounds-status.is-muted,
+.ui-sounds-status.is-muted:hover {
+  color: var(--text-muted);
 }
 .ui-sounds-status.is-muted::after {
   content: "";
   position: absolute;
   left: 50%;
   top: 50%;
-  width: calc(var(--icon-xs) + 4px);
+  width: calc(var(--icon-s) + 4px);
   border-top: 1.5px solid currentColor;
   transform: translate(-50%, -50%) rotate(-45deg);
 }

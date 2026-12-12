@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- The music note icon in the status bar is easier to spot. While sounds are on, it uses your accent color, adjusted so it stands out in both light and dark themes, whatever accent you choose. It is now the same size as the other status bar icons.
+- While muted, the icon is gray with a slash, like the other status bar icons, instead of being faded.
+
 ## 0.1.1
 
 - The plugin's settings now appear in Obsidian's settings search (Obsidian 1.13 or later).
