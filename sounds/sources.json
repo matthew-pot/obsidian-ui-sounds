@@ -1,0 +1,53 @@
+{
+  "standard": {
+    "startup": {
+      "file": "47313572-startup-sound-variation-6-316850.mp3",
+      "title": "Startup sound variation (6)",
+      "author": "Pixabay",
+      "url": "https://pixabay.com/sound-effects/startup-sound-variation-6-316850/",
+      "downloaded": "2026-12-12"
+    },
+    "create": {
+      "file": "universfield-new-notification-07-210334.mp3",
+      "title": "New Notification 07",
+      "author": "Universfield",
+      "url": "https://pixabay.com/sound-effects/new-notification-07-210334/",
+      "downloaded": "2026-12-12"
+    },
+    "delete": {
+      "file": "universfield-new-notification-040-493469.mp3",
+      "title": "New Notification 040",
+      "author": "Universfield",
+      "url": "https://pixabay.com/sound-effects/new-notification-040-493469/",
+      "downloaded": "2026-12-12"
+    },
+    "move": {
+      "file": "universfield-swoosh-012-352858.mp3",
+      "title": "Swoosh 012",
+      "author": "Universfield",
+      "url": "https://pixabay.com/sound-effects/swoosh-012-352858/",
+      "downloaded": "2026-12-12"
+    },
+    "complete": {
+      "file": "universfield-positive-notification-351299.mp3",
+      "title": "Positive Notification",
+      "author": "Universfield",
+      "url": "https://pixabay.com/sound-effects/positive-notification-351299/",
+      "downloaded": "2026-12-12"
+    },
+    "clipboard": {
+      "file": "denielcz-immersivecontrol-button-click-sound-463065.mp3",
+      "title": "ImmersiveControl Button Click Sound",
+      "author": "DenielCZ",
+      "url": "https://pixabay.com/sound-effects/immersivecontrol-button-click-sound-463065/",
+      "downloaded": "2026-12-12"
+    },
+    "switch": {
+      "file": "litupsubway-ui-close-sfx-513359.mp3",
+      "title": "UI Close SFX",
+      "author": "LitUpSubway",
+      "url": "https://pixabay.com/sound-effects/ui-close-sfx-513359/",
+      "downloaded": "2026-12-12"
+    }
+  }
+}

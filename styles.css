@@ -1,0 +1,111 @@
+/* 操作ごとの行：上に操作名と説明、下にオン／オフ・音・試聴・音量・戻すを一列に並べる。
+   横並びのままだと、操作名の長さによって部品が折り返す行と折り返さない行ができて不ぞろいになる */
+.ui-sounds-action.setting-item {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--size-4-2);
+}
+
+.ui-sounds-action .setting-item-info {
+  margin-inline-end: 0;
+}
+
+.ui-sounds-action .setting-item-control {
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: var(--size-4-2);
+}
+
+.ui-sounds-action .setting-item-control select {
+  max-width: 16em;
+}
+
+.ui-sounds-rights {
+  margin-top: var(--size-4-1);
+  color: var(--text-warning);
+}
+
+.ui-sounds-hidden {
+  display: none;
+}
+
+/* 右下の音符アイコン。消音中は薄くして斜線を引く */
+.ui-sounds-status {
+  position: relative;
+}
+.ui-sounds-status svg {
+  width: var(--icon-xs);
+  height: var(--icon-xs);
+}
+.ui-sounds-status.is-muted {
+  opacity: 0.5;
+}
+.ui-sounds-status.is-muted::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(var(--icon-xs) + 4px);
+  border-top: 1.5px solid currentColor;
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+/* 音のパネル：アイコンの真上に開く */
+.ui-sounds-panel {
+  position: fixed;
+  right: var(--ui-sounds-panel-right, 16px);
+  bottom: var(--ui-sounds-panel-bottom, 48px);
+  z-index: var(--layer-menu);
+  width: 360px;
+  max-width: calc(100vw - 16px);
+  max-height: 70vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  padding: var(--size-4-3);
+  background-color: var(--background-primary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m);
+  box-shadow: var(--shadow-s);
+  font-size: var(--font-ui-small);
+}
+.ui-sounds-panel.is-floating {
+  right: 8px;
+  bottom: calc(var(--safe-area-inset-bottom, 0px) + 64px);
+}
+.ui-sounds-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--size-4-2);
+}
+.ui-sounds-panel-title {
+  font-weight: var(--font-semibold);
+}
+.ui-sounds-panel-heading {
+  margin: var(--size-4-3) 0 var(--size-4-1);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+}
+.ui-sounds-panel-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--size-4-2);
+  min-height: 32px;
+}
+.ui-sounds-panel-row.is-off .ui-sounds-panel-label {
+  color: var(--text-faint);
+}
+.ui-sounds-panel-control {
+  display: flex;
+  align-items: center;
+  gap: var(--size-4-1);
+}
+.ui-sounds-panel-control select {
+  max-width: 14em;
+}
+.ui-sounds-panel-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--size-4-3);
+}
